@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <!-- =====================================================
+         BachatGatPro - Self Help Group Management System
+         index.html - Main Application Shell
+         ===================================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BachatGatPro - Professional Self Help Group (SHG/Bachat Gat) Management System">
+    <meta name="theme-color" content="#0D9488">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>BachatGatPro - SHG Management System</title>
+
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Application Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/members.css">
+    <link rel="stylesheet" href="css/saving.css">
+    <link rel="stylesheet" href="css/loan.css">
+    <link rel="stylesheet" href="css/report.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+
+    <!-- =====================================================
+         LOADING SPINNER - Full Screen
+         ===================================================== -->
+   <! <div id="app-loader" class="app-loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <i class="fas fa-hands-holding-circle"></i>
+            </div>
+            <div class="loader-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <p class="loader-text">Loading BachatGatPro...</p>
+        </div>
+    </div> >
+
+    <!-- =====================================================
+         TOAST NOTIFICATION CONTAINER
+         ===================================================== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- =====================================================
+         CONFIRMATION DIALOG
+         ===================================================== -->
+    <div id="confirm-dialog" class="confirm-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="confirm-box">
+            <div class="confirm-icon">
+                <i class="fas fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="confirm-title" id="confirm-title">Are you sure?</h3>
+            <p class="confirm-message" id="confirm-message">This action cannot be undone.</p>
+            <div class="confirm-actions">
+                <button class="btn btn-secondary" id="confirm-cancel" type="button">Cancel</button>
+                <button class="btn btn-danger" id="confirm-ok" type="button">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         LOGIN SCREEN
+         ===================================================== -->
+    <div id="login-screen" class="login-screen" aria-label="Login Screen">
+        <div class="login-bg-pattern"></div>
+        <div class="login-container">
+            <!-- Login Left Panel - Branding -->
+            <div class="login-brand-panel">
+                <div class="brand-content">
+                    <div class="brand-logo">
+                        <i class="fas fa-hands-holding-circle"></i>
+                    </div>
+                    <h1 class="brand-name">BachatGatPro</h1>
+                    <p class="brand-tagline">Professional Self Help Group Management System</p>
+                    <div class="brand-features">
+                        <div class="brand-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Complete Savings Management</span>
+                        </div>
+                        <div class="brand-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Loan & EMI Tracking</span>
+                        </div>
+                        <div class="brand-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Detailed Reports & Analytics</span>
+                        </div>
+                        <div class="brand-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Secure Data Backup</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="brand-footer">
+                    <p>&copy; 2025 BachatGatPro. All rights reserved.</p>
+                </div>
+            </div>
+
+            <!-- Login Right Panel - Form -->
+            <div class="login-form-panel">
+                <div class="login-form-wrapper">
+                    <!-- Login Form -->
+                    <div id="login-form-container" class="auth-form-container active">
+                        <div class="login-form-header">
+                            <h2>Welcome Back</h2>
+                            <p>Sign in to your account</p>
+                        </div>
+                        <form id="login-form" novalidate>
+                            <div class="form-group">
+                                <label for="login-username">Username</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="login-username" name="username" placeholder="Enter your username" autocomplete="username" required>
+                                </div>
+                                <span class="form-error" id="login-username-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="login-password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                                    <button type="button" class="toggle-password" data-target="login-password" aria-label="Toggle password visibility">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <span class="form-error" id="login-password-error"></span>
+                            </div>
+                            <div class="form-row form-row-between">
+                                <div class="form-check">
+                                    <input type="checkbox" id="login-remember" name="remember">
+                                    <label for="login-remember">Remember Me</label>
+                                </div>
+                                <a href="#" id="forgot-password-link" class="link-forgot">Forgot Password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full btn-login" id="login-btn">
+                                <span class="btn-text">Sign In</span>
+                                <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i></span>
+                            </button>
+                        </form>
+                        <div class="login-demo-info">
+                            <p><strong>Demo:</strong> admin / admin123</p>
+                        </div>
+                    </div>
+
+                    <!-- Forgot Password Form -->
+                    <div id="forgot-form-container" class="auth-form-container">
+                        <div class="login-form-header">
+                            <h2>Reset Password</h2>
+                            <p>Enter your username to reset password</p>
+                        </div>
+                        <form id="forgot-form" novalidate>
+                            <div class="form-group">
+                                <label for="forgot-username">Username</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="forgot-username" name="username" placeholder="Enter your username" required>
+                                </div>
+                                <span class="form-error" id="forgot-username-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="forgot-new-password">New Password</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="forgot-new-password" name="newPassword" placeholder="Enter new password" required>
+                                    <button type="button" class="toggle-password" data-target="forgot-new-password" aria-label="Toggle password visibility">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <span class="form-error" id="forgot-new-password-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="forgot-confirm-password">Confirm Password</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="forgot-confirm-password" name="confirmPassword" placeholder="Confirm new password" required>
+                                </div>
+                                <span class="form-error" id="forgot-confirm-password-error"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full" id="forgot-btn">
+                                <span class="btn-text">Reset Password</span>
+                                <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i></span>
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-full btn-back-login" id="back-to-login-btn">
+                                <i class="fas fa-arrow-left"></i> Back to Login
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MAIN APPLICATION SHELL
+         ===================================================== -->
+    <div id="app-shell" class="app-shell hidden" aria-label="Application Shell">
+
+        <!-- Sidebar Overlay for Mobile -->
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+        <!-- =====================
+             SIDEBAR NAVIGATION
+             ===================== -->
+        <aside id="sidebar" class="sidebar" role="navigation" aria-label="Main Navigation">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hands-holding-circle"></i>
+                    <span class="sidebar-brand">BachatGatPro</span>
+                </div>
+                <button class="sidebar-close" id="sidebar-close-btn" aria-label="Close sidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Active Group Selector -->
+            <div class="sidebar-group-selector">
+                <label for="active-group-select">Active Group</label>
+                <div class="select-wrapper">
+                    <select id="active-group-select" aria-label="Select active group">
+                        <option value="">No Groups</option>
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                            <i class="fas fa-grid-2"></i>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#groups" class="nav-link" data-page="groups">
+                            <i class="fas fa-people-group"></i>
+                            <span class="nav-text">Groups</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#members" class="nav-link" data-page="members">
+                            <i class="fas fa-user-group"></i>
+                            <span class="nav-text">Members</span>
+                        </a>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#savings" class="nav-link" data-page="savings" data-toggle="submenu">
+                            <i class="fas fa-piggy-bank"></i>
+                            <span class="nav-text">Savings</span>
+                            <i class="fas fa-chevron-right nav-arrow"></i>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li class="nav-subitem">
+                                <a href="#savings-entry" class="nav-sublink" data-page="savings-entry">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>Savings Entry</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#savings-ledger" class="nav-sublink" data-page="savings-ledger">
+                                    <i class="fas fa-book"></i>
+                                    <span>Member Ledger</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#savings-bulk" class="nav-sublink" data-page="savings-bulk">
+                                    <i class="fas fa-layer-group"></i>
+                                    <span>Bulk Entry</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#loans" class="nav-link" data-page="loans" data-toggle="submenu">
+                            <i class="fas fa-hand-holding-dollar"></i>
+                            <span class="nav-text">Loans</span>
+                            <i class="fas fa-chevron-right nav-arrow"></i>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li class="nav-subitem">
+                                <a href="#loan-apply" class="nav-sublink" data-page="loan-apply">
+                                    <i class="fas fa-file-circle-plus"></i>
+                                    <span>Apply Loan</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#loan-manage" class="nav-sublink" data-page="loan-manage">
+                                    <i class="fas fa-list-check"></i>
+                                    <span>Manage Loans</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#loan-emi" class="nav-sublink" data-page="loan-emi">
+                                    <i class="fas fa-calculator"></i>
+                                    <span>EMI Calculator</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#loan-history" class="nav-sublink" data-page="loan-history">
+                                    <i class="fas fa-clock-rotate-left"></i>
+                                    <span>Loan History</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#income-expense" class="nav-link" data-page="income-expense" data-toggle="submenu">
+                            <i class="fas fa-wallet"></i>
+                            <span class="nav-text">Income / Expense</span>
+                            <i class="fas fa-chevron-right nav-arrow"></i>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li class="nav-subitem">
+                                <a href="#cashbook" class="nav-sublink" data-page="cashbook">
+                                    <i class="fas fa-book-open"></i>
+                                    <span>Cashbook</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#income-categories" class="nav-sublink" data-page="income-categories">
+                                    <i class="fas fa-tags"></i>
+                                    <span>Categories</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#reports" class="nav-link" data-page="reports" data-toggle="submenu">
+                            <i class="fas fa-chart-pie"></i>
+                            <span class="nav-text">Reports</span>
+                            <i class="fas fa-chevron-right nav-arrow"></i>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li class="nav-subitem">
+                                <a href="#report-member" class="nav-sublink" data-page="report-member">
+                                    <i class="fas fa-user-chart"></i>
+                                    <span>Member Report</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#report-savings" class="nav-sublink" data-page="report-savings">
+                                    <i class="fas fa-piggy-bank"></i>
+                                    <span>Savings Report</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#report-loan" class="nav-sublink" data-page="report-loan">
+                                    <i class="fas fa-hand-holding-dollar"></i>
+                                    <span>Loan Report</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#report-fine" class="nav-sublink" data-page="report-fine">
+                                    <i class="fas fa-gavel"></i>
+                                    <span>Fine Report</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#report-cashbook" class="nav-sublink" data-page="report-cashbook">
+                                    <i class="fas fa-book-open"></i>
+                                    <span>Cashbook Report</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#report-monthly" class="nav-sublink" data-page="report-monthly">
+                                    <i class="fas fa-calendar-days"></i>
+                                    <span>Monthly Report</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#report-yearly" class="nav-sublink" data-page="report-yearly">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Yearly Report</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#report-custom" class="nav-sublink" data-page="report-custom">
+                                    <i class="fas fa-sliders"></i>
+                                    <span>Custom Date Report</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#tools" class="nav-link" data-page="tools" data-toggle="submenu">
+                            <i class="fas fa-toolbox"></i>
+                            <span class="nav-text">Tools</span>
+                            <i class="fas fa-chevron-right nav-arrow"></i>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li class="nav-subitem">
+                                <a href="#backup" class="nav-sublink" data-page="backup">
+                                    <i class="fas fa-database"></i>
+                                    <span>Backup & Restore</span>
+                                </a>
+                            </li>
+                            <li class="nav-subitem">
+                                <a href="#audit-log" class="nav-sublink" data-page="audit-log">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <span>Audit Log</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link" data-page="settings">
+                            <i class="fas fa-gear"></i>
+                            <span class="nav-text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="sidebar-version">
+                    <i class="fas fa-info-circle"></i>
+                    <span>v1.0.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =====================
+             MAIN CONTENT AREA
+             ===================== -->
+        <div class="main-wrapper">
+
+            <!-- =====================
+                 TOP NAVIGATION BAR
+                 ===================== -->
+            <header id="topnav" class="topnav" role="banner">
+                <div class="topnav-left">
+                    <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="topnav-breadcrumb" id="topnav-breadcrumb">
+                        <span class="breadcrumb-item">Dashboard</span>
+                    </div>
+                </div>
+                <div class="topnav-center">
+                    <!-- Global Search -->
+                    <div class="global-search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="global-search" class="global-search-input" placeholder="Search members, loans, transactions..." aria-label="Global search">
+                        <kbd class="search-shortcut">Ctrl+K</kbd>
+                        <div id="global-search-results" class="global-search-results hidden"></div>
+                    </div>
+                </div>
+                <div class="topnav-right">
+                    <!-- Notification Bell -->
+                    <button class="topnav-icon-btn" id="notification-btn" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notification-badge">0</span>
+                    </button>
+                    <!-- Dark Mode Toggle -->
+                    <button class="topnav-icon-btn" id="theme-toggle-btn" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                    <!-- Keyboard Shortcuts -->
+                    <button class="topnav-icon-btn" id="shortcuts-btn" aria-label="Keyboard shortcuts" title="Keyboard Shortcuts">
+                        <i class="fas fa-keyboard"></i>
+                    </button>
+                    <!-- Profile Dropdown -->
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <button class="profile-btn" id="profile-btn" aria-label="User menu" aria-expanded="false">
+                            <div class="profile-avatar" id="profile-avatar">A</div>
+                            <span class="profile-name" id="profile-name">Admin</span>
+                            <i class="fas fa-chevron-down profile-arrow"></i>
+                        </button>
+                        <div class="profile-menu" id="profile-menu" role="menu" aria-hidden="true">
+                            <div class="profile-menu-header">
+                                <div class="profile-avatar-lg" id="profile-avatar-lg">A</div>
+                                <div class="profile-info">
+                                    <p class="profile-name-lg" id="profile-name-lg">Admin</p>
+                                    <p class="profile-role" id="profile-role">Administrator</p>
+                                </div>
+                            </div>
+                            <div class="profile-menu-divider"></div>
+                            <a href="#" class="profile-menu-item" data-action="change-password" role="menuitem">
+                                <i class="fas fa-key"></i>
+                                <span>Change Password</span>
+                            </a>
+                            <a href="#" class="profile-menu-item" data-action="settings" role="menuitem">
+                                <i class="fas fa-gear"></i>
+                                <span>Settings</span>
+                            </a>
+                            <div class="profile-menu-divider"></div>
+                            <a href="#" class="profile-menu-item profile-menu-item-danger" data-action="logout" role="menuitem">
+                                <i class="fas fa-right-from-bracket"></i>
+                                <span>Sign Out</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- =====================
+                 PAGE CONTENT AREA
+                 ===================== -->
+            <main id="page-content" class="page-content" role="main">
+
+                <!-- ============================================
+                     DASHBOARD PAGE
+                     ============================================ -->
+                <section id="page-dashboard" class="page-section active" data-page="dashboard" aria-label="Dashboard">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Dashboard</h1>
+                            <p class="page-subtitle" id="dashboard-greeting">Good Morning, Admin</p>
+                        </div>
+                        <div class="page-header-right">
+                            <div class="date-display" id="dashboard-date">
+                                <i class="fas fa-calendar-day"></i>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Stats Cards -->
+                    <div class="dashboard-stats-grid">
+                        <div class="stat-card stat-card-primary">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-indian-rupee-sign"></i>
+                            </div>
+                            <div class="stat-card-info">
+                                <p class="stat-card-label">Today's Collection</p>
+                                <h3 class="stat-card-value" id="stat-today-collection">₹0</h3>
+                                <p class="stat-card-trend trend-up" id="stat-today-trend">
+                                    <i class="fas fa-arrow-up"></i> <span>0%</span> vs yesterday
+                                </p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card-success">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-card-info">
+                                <p class="stat-card-label">Total Members</p>
+                                <h3 class="stat-card-value" id="stat-total-members">0</h3>
+                                <p class="stat-card-sub" id="stat-active-members">0 active</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card-info">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-piggy-bank"></i>
+                            </div>
+                            <div class="stat-card-info">
+                                <p class="stat-card-label">Total Savings</p>
+                                <h3 class="stat-card-value" id="stat-total-savings">₹0</h3>
+                                <p class="stat-card-sub" id="stat-this-month-savings">₹0 this month</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card-warning">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-hand-holding-dollar"></i>
+                            </div>
+                            <div class="stat-card-info">
+                                <p class="stat-card-label">Total Loans Given</p>
+                                <h3 class="stat-card-value" id="stat-total-loans">₹0</h3>
+                                <p class="stat-card-sub" id="stat-outstanding-loans">₹0 outstanding</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card-danger">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-card-info">
+                                <p class="stat-card-label">Pending Loans</p>
+                                <h3 class="stat-card-value" id="stat-pending-loans">0</h3>
+                                <p class="stat-card-sub" id="stat-rejected-loans">0 rejected</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card-accent">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-card-info">
+                                <p class="stat-card-label">Cash Balance</p>
+                                <h3 class="stat-card-value" id="stat-cash-balance">₹0</h3>
+                                <p class="stat-card-sub" id="stat-bank-balance">₹0 in bank</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Charts Row -->
+                    <div class="dashboard-charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <h3 class="chart-card-title">Monthly Savings Trend</h3>
+                                <select class="chart-period-select" id="savings-chart-period" aria-label="Select period">
+                                    <option value="6">Last 6 Months</option>
+                                    <option value="12" selected>Last 12 Months</option>
+                                </select>
+                            </div>
+                            <div class="chart-card-body">
+                                <canvas id="chart-savings-trend" aria-label="Savings trend chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <h3 class="chart-card-title">Loan Distribution</h3>
+                            </div>
+                            <div class="chart-card-body">
+                                <canvas id="chart-loan-distribution" aria-label="Loan distribution chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions & Quick Actions -->
+                    <div class="dashboard-bottom-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Recent Transactions</h3>
+                                <a href="#savings-entry" class="card-link" data-page="savings-entry">View All <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="dashboard-recent-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Member</th>
+                                                <th>Type</th>
+                                                <th>Amount</th>
+                                                <th>Mode</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="dashboard-recent-tbody">
+                                            <tr class="table-empty-row">
+                                                <td colspan="5">
+                                                    <div class="table-empty-state">
+                                                        <i class="fas fa-inbox"></i>
+                                                        <p>No transactions yet</p>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Quick Actions</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="quick-actions-grid">
+                                    <button class="quick-action-btn" data-action="add-savings" data-page="savings-entry">
+                                        <div class="quick-action-icon qa-savings">
+                                            <i class="fas fa-plus"></i>
+                                        </div>
+                                        <span>Add Savings</span>
+                                    </button>
+                                    <button class="quick-action-btn" data-action="apply-loan" data-page="loan-apply">
+                                        <div class="quick-action-icon qa-loan">
+                                            <i class="fas fa-file-circle-plus"></i>
+                                        </div>
+                                        <span>Apply Loan</span>
+                                    </button>
+                                    <button class="quick-action-btn" data-action="add-member" data-page="members" data-trigger="add-member">
+                                        <div class="quick-action-icon qa-member">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <span>Add Member</span>
+                                    </button>
+                                    <button class="quick-action-btn" data-action="add-expense" data-page="cashbook" data-trigger="add-expense">
+                                        <div class="quick-action-icon qa-expense">
+                                            <i class="fas fa-receipt"></i>
+                                        </div>
+                                        <span>Add Expense</span>
+                                    </button>
+                                    <button class="quick-action-btn" data-action="view-reports" data-page="report-monthly">
+                                        <div class="quick-action-icon qa-report">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </div>
+                                        <span>Reports</span>
+                                    </button>
+                                    <button class="quick-action-btn" data-action="backup" data-page="backup">
+                                        <div class="quick-action-icon qa-backup">
+                                            <i class="fas fa-download"></i>
+                                        </div>
+                                        <span>Backup</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Upcoming EMIs -->
+                            <div class="card-footer-section">
+                                <h4 class="card-footer-title">Upcoming EMI Due</h4>
+                                <div id="dashboard-upcoming-emi" class="upcoming-emi-list">
+                                    <div class="table-empty-state small">
+                                        <i class="fas fa-check-circle"></i>
+                                        <p>No pending EMIs</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     GROUPS PAGE
+                     ============================================ -->
+                <section id="page-groups" class="page-section" data-page="groups" aria-label="Groups Management">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Groups</h1>
+                            <p class="page-subtitle">Manage your Self Help Groups</p>
+                        </div>
+                        <div class="page-header-right">
+                            <button class="btn btn-primary" id="add-group-btn">
+                                <i class="fas fa-plus"></i> Create Group
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="groups-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Group Name</th>
+                                            <th>President</th>
+                                            <th>Secretary</th>
+                                            <th>Members</th>
+                                            <th>Monthly Savings</th>
+                                            <th>Status</th>
+                                            <th>Created</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="groups-tbody">
+                                        <tr class="table-empty-row">
+                                            <td colspan="8">
+                                                <div class="table-empty-state">
+                                                    <i class="fas fa-people-group"></i>
+                                                    <p>No groups created yet</p>
+                                                    <button class="btn btn-primary btn-sm" id="add-group-btn-empty">Create Your First Group</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     MEMBERS PAGE
+                     ============================================ -->
+                <section id="page-members" class="page-section" data-page="members" aria-label="Members Management">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Members</h1>
+                            <p class="page-subtitle" id="members-subtitle">Manage group members</p>
+                        </div>
+                        <div class="page-header-right">
+                            <button class="btn btn-primary" id="add-member-btn">
+                                <i class="fas fa-user-plus"></i> Add Member
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Members Filters -->
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="member-search" class="filter-input" placeholder="Search by name, mobile, Aadhaar..." aria-label="Search members">
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="member-status-filter" class="filter-select" aria-label="Filter by status">
+                                            <option value="all">All Status</option>
+                                            <option value="active">Active</option>
+                                            <option value="inactive">Inactive</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="member-sort" class="filter-select" aria-label="Sort members">
+                                            <option value="name-asc">Name A-Z</option>
+                                            <option value="name-desc">Name Z-A</option>
+                                            <option value="date-desc">Newest First</option>
+                                            <option value="date-asc">Oldest First</option>
+                                            <option value="savings-desc">Highest Savings</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <button class="btn btn-secondary btn-sm" id="member-filter-reset">
+                                    <i class="fas fa-rotate-left"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Members Table -->
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-members" id="members-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="th-photo">Photo</th>
+                                            <th>Name</th>
+                                            <th>Mobile</th>
+                                            <th>Aadhaar</th>
+                                            <th>Joining Date</th>
+                                            <th>Total Savings</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="members-tbody">
+                                        <tr class="table-empty-row">
+                                            <td colspan="8">
+                                                <div class="table-empty-state">
+                                                    <i class="fas fa-user-group"></i>
+                                                    <p>No members added yet</p>
+                                                    <button class="btn btn-primary btn-sm" id="add-member-btn-empty">Add Your First Member</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Pagination -->
+                            <div class="table-pagination" id="members-pagination">
+                                <div class="pagination-info" id="members-pagination-info">Showing 0 of 0</div>
+                                <div class="pagination-controls" id="members-pagination-controls"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     SAVINGS ENTRY PAGE
+                     ============================================ -->
+                <section id="page-savings-entry" class="page-section" data-page="savings-entry" aria-label="Savings Entry">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Savings Entry</h1>
+                            <p class="page-subtitle">Record member savings, fines, and penalties</p>
+                        </div>
+                    </div>
+
+                    <div class="form-layout-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">New Savings Entry</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="savings-entry-form" novalidate>
+                                    <div class="form-group">
+                                        <label for="savings-member">Select Member <span class="required">*</span></label>
+                                        <div class="select-wrapper">
+                                            <select id="savings-member" name="memberId" required>
+                                                <option value="">-- Select Member --</option>
+                                            </select>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </div>
+                                        <span class="form-error" id="savings-member-error"></span>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="savings-type">Type <span class="required">*</span></label>
+                                            <div class="select-wrapper">
+                                                <select id="savings-type" name="type" required>
+                                                    <option value="monthly">Monthly Savings</option>
+                                                    <option value="daily">Daily Savings</option>
+                                                    <option value="fine">Fine / Penalty</option>
+                                                    <option value="extra">Extra Savings</option>
+                                                </select>
+                                                <i class="fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="savings-amount">Amount (₹) <span class="required">*</span></label>
+                                            <div class="input-icon-wrapper">
+                                                <i class="fas fa-indian-rupee-sign"></i>
+                                                <input type="number" id="savings-amount" name="amount" placeholder="0.00" min="1" step="0.01" required>
+                                            </div>
+                                            <span class="form-error" id="savings-amount-error"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="savings-date">Date <span class="required">*</span></label>
+                                            <div class="input-icon-wrapper">
+                                                <i class="fas fa-calendar"></i>
+                                                <input type="date" id="savings-date" name="date" required>
+                                            </div>
+                                            <span class="form-error" id="savings-date-error"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="savings-mode">Payment Mode</label>
+                                            <div class="select-wrapper">
+                                                <select id="savings-mode" name="mode">
+                                                    <option value="cash">Cash</option>
+                                                    <option value="upi">UPI</option>
+                                                    <option value="bank">Bank Transfer</option>
+                                                </select>
+                                                <i class="fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="savings-remark">Remark</label>
+                                        <textarea id="savings-remark" name="remark" rows="3" placeholder="Optional remark..." class="form-textarea"></textarea>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="reset" class="btn btn-secondary">
+                                            <i class="fas fa-rotate-left"></i> Reset
+                                        </button>
+                                        <button type="submit" class="btn btn-primary" id="savings-submit-btn">
+                                            <span class="btn-text"><i class="fas fa-check"></i> Save Entry</span>
+                                            <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Savings Summary Sidebar -->
+                        <div class="savings-summary-sidebar">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Member Summary</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div id="savings-member-summary" class="member-summary-content">
+                                        <div class="table-empty-state small">
+                                            <i class="fas fa-user"></i>
+                                            <p>Select a member to view summary</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Today's Entries</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div id="savings-today-entries" class="today-entries-list">
+                                        <div class="table-empty-state small">
+                                            <i class="fas fa-inbox"></i>
+                                            <p>No entries today</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     SAVINGS LEDGER PAGE
+                     ============================================ -->
+                <section id="page-savings-ledger" class="page-section" data-page="savings-ledger" aria-label="Member Savings Ledger">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Member Ledger</h1>
+                            <p class="page-subtitle">View complete savings history of a member</p>
+                        </div>
+                    </div>
+
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="ledger-member-select" class="filter-select" aria-label="Select member for ledger">
+                                            <option value="">-- Select Member --</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="month" id="ledger-month" class="filter-input" aria-label="Select month">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="ledger-view-btn">
+                                    <i class="fas fa-eye"></i> View Ledger
+                                </button>
+                                <button class="btn btn-secondary btn-sm" id="ledger-print-btn" disabled>
+                                    <i class="fas fa-print"></i> Print
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ledger-result" class="ledger-result hidden">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title" id="ledger-member-name">Member Ledger</h3>
+                                <div class="ledger-balance">
+                                    <span class="balance-label">Total Balance:</span>
+                                    <span class="balance-value" id="ledger-total-balance">₹0</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="ledger-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Debit (₹)</th>
+                                                <th>Credit (₹)</th>
+                                                <th>Balance (₹)</th>
+                                                <th>Mode</th>
+                                                <th>Remark</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="ledger-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     SAVINGS BULK ENTRY PAGE
+                     ============================================ -->
+                <section id="page-savings-bulk" class="page-section" data-page="savings-bulk" aria-label="Bulk Savings Entry">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Bulk Savings Entry</h1>
+                            <p class="page-subtitle">Enter savings for all members at once</p>
+                        </div>
+                    </div>
+
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <label for="bulk-date" class="filter-label">Date</label>
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="bulk-date" class="filter-input" aria-label="Bulk entry date">
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <label for="bulk-mode" class="filter-label">Payment Mode</label>
+                                    <div class="select-wrapper small">
+                                        <select id="bulk-mode" class="filter-select" aria-label="Payment mode">
+                                            <option value="cash">Cash</option>
+                                            <option value="upi">UPI</option>
+                                            <option value="bank">Bank Transfer</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <label for="bulk-type" class="filter-label">Type</label>
+                                    <div class="select-wrapper small">
+                                        <select id="bulk-type" class="filter-select" aria-label="Savings type">
+                                            <option value="monthly">Monthly Savings</option>
+                                            <option value="daily">Daily Savings</option>
+                                            <option value="fine">Fine / Penalty</option>
+                                            <option value="extra">Extra Savings</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group filter-group-end">
+                                    <label class="filter-label">&nbsp;</label>
+                                    <button class="btn btn-primary btn-sm" id="bulk-fill-default">
+                                        <i class="fas fa-fill"></i> Fill Default Amount
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="bulk-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Member Name</th>
+                                            <th>Default Amount (₹)</th>
+                                            <th>Amount to Save (₹)</th>
+                                            <th>Remark</th>
+                                            <th>Include</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bulk-tbody">
+                                        <tr class="table-empty-row">
+                                            <td colspan="6">
+                                                <div class="table-empty-state">
+                                                    <i class="fas fa-layer-group"></i>
+                                                    <p>No active members found. Add members first.</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="bulk-footer">
+                                <div class="bulk-total">
+                                    <span>Total Amount:</span>
+                                    <strong id="bulk-total-amount">₹0</strong>
+                                </div>
+                                <button class="btn btn-primary" id="bulk-save-btn" disabled>
+                                    <i class="fas fa-check-double"></i> Save All Entries
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     LOAN APPLY PAGE
+                     ============================================ -->
+                <section id="page-loan-apply" class="page-section" data-page="loan-apply" aria-label="Apply for Loan">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Apply Loan</h1>
+                            <p class="page-subtitle">Submit a new loan application</p>
+                        </div>
+                    </div>
+
+                    <div class="form-layout-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Loan Application Form</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="loan-apply-form" novalidate>
+                                    <div class="form-group">
+                                        <label for="loan-member">Select Member <span class="required">*</span></label>
+                                        <div class="select-wrapper">
+                                            <select id="loan-member" name="memberId" required>
+                                                <option value="">-- Select Member --</option>
+                                            </select>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </div>
+                                        <span class="form-error" id="loan-member-error"></span>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="loan-amount">Loan Amount (₹) <span class="required">*</span></label>
+                                            <div class="input-icon-wrapper">
+                                                <i class="fas fa-indian-rupee-sign"></i>
+                                                <input type="number" id="loan-amount" name="amount" placeholder="0.00" min="100" step="1" required>
+                                            </div>
+                                            <span class="form-error" id="loan-amount-error"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="loan-tenure">Tenure (Months) <span class="required">*</span></label>
+                                            <div class="input-icon-wrapper">
+                                                <i class="fas fa-calendar-days"></i>
+                                                <input type="number" id="loan-tenure" name="tenure" placeholder="12" min="1" max="360" required>
+                                            </div>
+                                            <span class="form-error" id="loan-tenure-error"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="loan-interest-type">Interest Type <span class="required">*</span></label>
+                                            <div class="select-wrapper">
+                                                <select id="loan-interest-type" name="interestType" required>
+                                                    <option value="simple">Simple Interest</option>
+                                                    <option value="reducing">Reducing Balance</option>
+                                                </select>
+                                                <i class="fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="loan-interest-rate">Interest Rate (% p.a.) <span class="required">*</span></label>
+                                            <div class="input-icon-wrapper">
+                                                <i class="fas fa-percent"></i>
+                                                <input type="number" id="loan-interest-rate" name="interestRate" placeholder="0" min="0" max="100" step="0.01" required>
+                                            </div>
+                                            <span class="form-error" id="loan-interest-rate-error"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="loan-purpose">Purpose <span class="required">*</span></label>
+                                            <input type="text" id="loan-purpose" name="purpose" placeholder="e.g., Business, Education, Medical..." required>
+                                            <span class="form-error" id="loan-purpose-error"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="loan-applied-date">Applied Date <span class="required">*</span></label>
+                                            <div class="input-icon-wrapper">
+                                                <i class="fas fa-calendar"></i>
+                                                <input type="date" id="loan-applied-date" name="appliedDate" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="loan-guarantor">Guarantor (Optional)</label>
+                                        <div class="select-wrapper">
+                                            <select id="loan-guarantor" name="guarantorId">
+                                                <option value="">-- Select Guarantor --</option>
+                                            </select>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="loan-remark">Remark</label>
+                                        <textarea id="loan-remark" name="remark" rows="3" placeholder="Additional details..." class="form-textarea"></textarea>
+                                    </div>
+
+                                    <!-- EMI Preview -->
+                                    <div class="emi-preview-box" id="emi-preview-box">
+                                        <h4 class="emi-preview-title">EMI Preview</h4>
+                                        <div class="emi-preview-grid">
+                                            <div class="emi-preview-item">
+                                                <span class="emi-label">Monthly EMI</span>
+                                                <span class="emi-value" id="emi-preview-amount">₹0</span>
+                                            </div>
+                                            <div class="emi-preview-item">
+                                                <span class="emi-label">Total Interest</span>
+                                                <span class="emi-value" id="emi-preview-interest">₹0</span>
+                                            </div>
+                                            <div class="emi-preview-item">
+                                                <span class="emi-label">Total Repayment</span>
+                                                <span class="emi-value" id="emi-preview-total">₹0</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="reset" class="btn btn-secondary">
+                                            <i class="fas fa-rotate-left"></i> Reset
+                                        </button>
+                                        <button type="submit" class="btn btn-primary" id="loan-apply-submit-btn">
+                                            <span class="btn-text"><i class="fas fa-paper-plane"></i> Submit Application</span>
+                                            <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i> Submitting...</span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Loan Eligibility Sidebar -->
+                        <div class="loan-eligibility-sidebar">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Eligibility Check</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div id="loan-eligibility-content" class="eligibility-content">
+                                        <div class="table-empty-state small">
+                                            <i class="fas fa-user"></i>
+                                            <p>Select a member to check eligibility</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     LOAN MANAGEMENT PAGE
+                     ============================================ -->
+                <section id="page-loan-manage" class="page-section" data-page="loan-manage" aria-label="Loan Management">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Manage Loans</h1>
+                            <p class="page-subtitle">Approve, reject, and track loans</p>
+                        </div>
+                    </div>
+
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="loan-status-filter" class="filter-select" aria-label="Filter by loan status">
+                                            <option value="all">All Status</option>
+                                            <option value="pending">Pending</option>
+                                            <option value="approved">Approved</option>
+                                            <option value="rejected">Rejected</option>
+                                            <option value="closed">Closed</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="loan-search" class="filter-input" placeholder="Search loans..." aria-label="Search loans">
+                                    </div>
+                                </div>
+                                <button class="btn btn-secondary btn-sm" id="loan-filter-reset">
+                                    <i class="fas fa-rotate-left"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="loans-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Loan ID</th>
+                                            <th>Member</th>
+                                            <th>Amount (₹)</th>
+                                            <th>Interest</th>
+                                            <th>EMI (₹)</th>
+                                            <th>Paid</th>
+                                            <th>Status</th>
+                                            <th>Applied Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="loans-tbody">
+                                        <tr class="table-empty-row">
+                                            <td colspan="9">
+                                                <div class="table-empty-state">
+                                                    <i class="fas fa-hand-holding-dollar"></i>
+                                                    <p>No loan applications yet</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="table-pagination" id="loans-pagination">
+                                <div class="pagination-info" id="loans-pagination-info">Showing 0 of 0</div>
+                                <div class="pagination-controls" id="loans-pagination-controls"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     EMI CALCULATOR PAGE
+                     ============================================ -->
+                <section id="page-loan-emi" class="page-section" data-page="loan-emi" aria-label="EMI Calculator">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">EMI Calculator</h1>
+                            <p class="page-subtitle">Calculate Equated Monthly Installment</p>
+                        </div>
+                    </div>
+
+                    <div class="form-layout-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Calculator</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="emi-principal">Loan Amount (₹)</label>
+                                    <div class="input-icon-wrapper">
+                                        <i class="fas fa-indian-rupee-sign"></i>
+                                        <input type="number" id="emi-principal" placeholder="50000" min="100" step="100" value="50000">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="emi-rate">Interest Rate (% p.a.)</label>
+                                        <div class="input-icon-wrapper">
+                                            <i class="fas fa-percent"></i>
+                                            <input type="number" id="emi-rate" placeholder="12" min="0" max="100" step="0.01" value="12">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="emi-tenure">Tenure (Months)</label>
+                                        <div class="input-icon-wrapper">
+                                            <i class="fas fa-calendar-days"></i>
+                                            <input type="number" id="emi-tenure" placeholder="12" min="1" max="360" value="12">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emi-type">Interest Type</label>
+                                    <div class="select-wrapper">
+                                        <select id="emi-type">
+                                            <option value="reducing">Reducing Balance</option>
+                                            <option value="simple">Simple Interest</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-full" id="emi-calculate-btn">
+                                    <i class="fas fa-calculator"></i> Calculate EMI
+                                </button>
+                            </div>
+                        </div>
+                        <div class="emi-results-panel">
+                            <div class="card emi-result-card">
+                                <div class="card-body text-center">
+                                    <p class="emi-result-label">Monthly EMI</p>
+                                    <h2 class="emi-result-value" id="emi-result-monthly">₹0</h2>
+                                </div>
+                            </div>
+                            <div class="emi-details-grid">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <p class="emi-detail-label">Principal</p>
+                                        <p class="emi-detail-value" id="emi-result-principal">₹0</p>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <p class="emi-detail-label">Total Interest</p>
+                                        <p class="emi-detail-value emi-interest" id="emi-result-total-interest">₹0</p>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <p class="emi-detail-label">Total Payment</p>
+                                        <p class="emi-detail-value" id="emi-result-total-payment">₹0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card" id="emi-schedule-card" style="display:none;">
+                                <div class="card-header">
+                                    <h3 class="card-title">Repayment Schedule</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-sm" id="emi-schedule-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Month</th>
+                                                    <th>EMI (₹)</th>
+                                                    <th>Principal (₹)</th>
+                                                    <th>Interest (₹)</th>
+                                                    <th>Balance (₹)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="emi-schedule-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     LOAN HISTORY PAGE
+                     ============================================ -->
+                <section id="page-loan-history" class="page-section" data-page="loan-history" aria-label="Loan History">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Loan History</h1>
+                            <p class="page-subtitle">Complete loan history with installment details</p>
+                        </div>
+                    </div>
+
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="history-member-select" class="filter-select" aria-label="Select member">
+                                            <option value="">-- All Members --</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="history-from-date" class="filter-input" placeholder="From date" aria-label="From date">
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="history-to-date" class="filter-input" placeholder="To date" aria-label="To date">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="history-filter-btn">
+                                    <i class="fas fa-filter"></i> Filter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="loan-history-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Loan ID</th>
+                                            <th>Member</th>
+                                            <th>Type</th>
+                                            <th>Amount (₹)</th>
+                                            <th>Outstanding (₹)</th>
+                                            <th>Remark</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="loan-history-tbody">
+                                        <tr class="table-empty-row">
+                                            <td colspan="7">
+                                                <div class="table-empty-state">
+                                                    <i class="fas fa-clock-rotate-left"></i>
+                                                    <p>No loan history found</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     INCOME / EXPENSE - CASHBOOK PAGE
+                     ============================================ -->
+                <section id="page-cashbook" class="page-section" data-page="cashbook" aria-label="Cashbook">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Cashbook</h1>
+                            <p class="page-subtitle">Track income and expense transactions</p>
+                        </div>
+                        <div class="page-header-right">
+                            <button class="btn btn-success" id="add-income-btn">
+                                <i class="fas fa-arrow-down"></i> Add Income
+                            </button>
+                            <button class="btn btn-danger" id="add-expense-btn-top">
+                                <i class="fas fa-arrow-up"></i> Add Expense
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cashbook Summary Cards -->
+                    <div class="cashbook-summary-grid">
+                        <div class="cashbook-card cashbook-income">
+                            <div class="cashbook-card-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                            <div class="cashbook-card-info">
+                                <p class="cashbook-card-label">Total Income</p>
+                                <h3 class="cashbook-card-value" id="cashbook-total-income">₹0</h3>
+                            </div>
+                        </div>
+                        <div class="cashbook-card cashbook-expense">
+                            <div class="cashbook-card-icon"><i class="fas fa-arrow-trend-down"></i></div>
+                            <div class="cashbook-card-info">
+                                <p class="cashbook-card-label">Total Expense</p>
+                                <h3 class="cashbook-card-value" id="cashbook-total-expense">₹0</h3>
+                            </div>
+                        </div>
+                        <div class="cashbook-card cashbook-balance">
+                            <div class="cashbook-card-icon"><i class="fas fa-scale-balanced"></i></div>
+                            <div class="cashbook-card-info">
+                                <p class="cashbook-card-label">Net Balance</p>
+                                <h3 class="cashbook-card-value" id="cashbook-net-balance">₹0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cashbook Filters -->
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="cashbook-type-filter" class="filter-select" aria-label="Filter by type">
+                                            <option value="all">All Types</option>
+                                            <option value="income">Income Only</option>
+                                            <option value="expense">Expense Only</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="cashbook-from-date" class="filter-input" aria-label="From date">
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="cashbook-to-date" class="filter-input" aria-label="To date">
+                                    </div>
+                                </div>
+                                <button class="btn btn-secondary btn-sm" id="cashbook-filter-reset">
+                                    <i class="fas fa-rotate-left"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cashbook Table -->
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="cashbook-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Category</th>
+                                            <th>Description</th>
+                                            <th>Income (₹)</th>
+                                            <th>Expense (₹)</th>
+                                            <th>Balance (₹)</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cashbook-tbody">
+                                        <tr class="table-empty-row">
+                                            <td colspan="8">
+                                                <div class="table-empty-state">
+                                                    <i class="fas fa-book-open"></i>
+                                                    <p>No transactions recorded yet</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="table-pagination" id="cashbook-pagination">
+                                <div class="pagination-info" id="cashbook-pagination-info">Showing 0 of 0</div>
+                                <div class="pagination-controls" id="cashbook-pagination-controls"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     INCOME / EXPENSE CATEGORIES PAGE
+                     ============================================ -->
+                <section id="page-income-categories" class="page-section" data-page="income-categories" aria-label="Income and Expense Categories">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Categories</h1>
+                            <p class="page-subtitle">Manage income and expense categories</p>
+                        </div>
+                        <div class="page-header-right">
+                            <button class="btn btn-success" id="add-income-cat-btn">
+                                <i class="fas fa-plus"></i> Income Category
+                            </button>
+                            <button class="btn btn-danger" id="add-expense-cat-btn">
+                                <i class="fas fa-plus"></i> Expense Category
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="categories-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-arrow-trend-up text-success"></i> Income Categories</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="income-categories-list" class="categories-list">
+                                    <div class="table-empty-state small">
+                                        <i class="fas fa-tags"></i>
+                                        <p>No income categories</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-arrow-trend-down text-danger"></i> Expense Categories</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="expense-categories-list" class="categories-list">
+                                    <div class="table-empty-state small">
+                                        <i class="fas fa-tags"></i>
+                                        <p>No expense categories</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     REPORTS - MEMBER REPORT
+                     ============================================ -->
+                <section id="page-report-member" class="page-section" data-page="report-member" aria-label="Member Report">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Member Report</h1>
+                            <p class="page-subtitle">Detailed member-wise report</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-secondary btn-sm" id="report-member-print" disabled>
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                            <button class="btn btn-secondary btn-sm" id="report-member-pdf" disabled>
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-secondary btn-sm" id="report-member-excel" disabled>
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="report-member-select" class="filter-select" aria-label="Select member">
+                                            <option value="">-- All Members --</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="report-member-generate">
+                                    <i class="fas fa-chart-bar"></i> Generate Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="report-member-result" class="report-result hidden">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="report-member-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Member</th>
+                                                <th>Mobile</th>
+                                                <th>Joining Date</th>
+                                                <th>Total Savings (₹)</th>
+                                                <th>Total Fines (₹)</th>
+                                                <th>Loans Taken</th>
+                                                <th>Outstanding (₹)</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="report-member-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     REPORTS - SAVINGS REPORT
+                     ============================================ -->
+                <section id="page-report-savings" class="page-section" data-page="report-savings" aria-label="Savings Report">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Savings Report</h1>
+                            <p class="page-subtitle">Savings collection report with charts</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="savings" data-format="print" disabled>
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="savings" data-format="pdf" disabled>
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="savings" data-format="excel" disabled>
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="report-savings-member" class="filter-select" aria-label="Select member">
+                                            <option value="">-- All Members --</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="month" id="report-savings-month" class="filter-input" aria-label="Select month">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="report-savings-generate">
+                                    <i class="fas fa-chart-bar"></i> Generate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="report-savings-result" class="report-result hidden">
+                        <div class="report-charts-row">
+                            <div class="chart-card">
+                                <div class="chart-card-header">
+                                    <h3 class="chart-card-title">Savings by Member</h3>
+                                </div>
+                                <div class="chart-card-body">
+                                    <canvas id="chart-report-savings-bar" aria-label="Savings by member chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="report-savings-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Member</th>
+                                                <th>Monthly (₹)</th>
+                                                <th>Daily (₹)</th>
+                                                <th>Extra (₹)</th>
+                                                <th>Fine (₹)</th>
+                                                <th>Total (₹)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="report-savings-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     REPORTS - LOAN REPORT
+                     ============================================ -->
+                <section id="page-report-loan" class="page-section" data-page="report-loan" aria-label="Loan Report">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Loan Report</h1>
+                            <p class="page-subtitle">Comprehensive loan analysis</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="loan" data-format="print" disabled><i class="fas fa-print"></i> Print</button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="loan" data-format="pdf" disabled><i class="fas fa-file-pdf"></i> PDF</button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="loan" data-format="excel" disabled><i class="fas fa-file-excel"></i> Excel</button>
+                        </div>
+                    </div>
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="report-loan-status" class="filter-select" aria-label="Filter by status">
+                                            <option value="all">All Status</option>
+                                            <option value="pending">Pending</option>
+                                            <option value="approved">Approved</option>
+                                            <option value="closed">Closed</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="report-loan-from" class="filter-input" aria-label="From date">
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="report-loan-to" class="filter-input" aria-label="To date">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="report-loan-generate"><i class="fas fa-chart-bar"></i> Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="report-loan-result" class="report-result hidden">
+                        <div class="report-summary-cards">
+                            <div class="report-summary-card"><p>Total Disbursed</p><h3 id="report-loan-disbursed">₹0</h3></div>
+                            <div class="report-summary-card"><p>Total Collected</p><h3 id="report-loan-collected">₹0</h3></div>
+                            <div class="report-summary-card"><p>Outstanding</p><h3 id="report-loan-outstanding">₹0</h3></div>
+                            <div class="report-summary-card"><p>Interest Earned</p><h3 id="report-loan-interest-earned">₹0</h3></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="report-loan-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Member</th>
+                                                <th>Amount (₹)</th>
+                                                <th>Interest</th>
+                                                <th>EMI (₹)</th>
+                                                <th>Paid (₹)</th>
+                                                <th>Outstanding (₹)</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="report-loan-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     REPORTS - FINE REPORT
+                     ============================================ -->
+                <section id="page-report-fine" class="page-section" data-page="report-fine" aria-label="Fine Report">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Fine Report</h1>
+                            <p class="page-subtitle">Penalty and fine collection report</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="fine" data-format="print" disabled><i class="fas fa-print"></i> Print</button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="fine" data-format="excel" disabled><i class="fas fa-file-excel"></i> Excel</button>
+                        </div>
+                    </div>
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="month" id="report-fine-month" class="filter-input" aria-label="Select month">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="report-fine-generate"><i class="fas fa-chart-bar"></i> Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="report-fine-result" class="report-result hidden">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="report-fine-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Member</th>
+                                                <th>Date</th>
+                                                <th>Reason</th>
+                                                <th>Amount (₹)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="report-fine-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     REPORTS - CASHBOOK REPORT
+                     ============================================ -->
+                <section id="page-report-cashbook" class="page-section" data-page="report-cashbook" aria-label="Cashbook Report">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Cashbook Report</h1>
+                            <p class="page-subtitle">Income vs Expense analysis</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="cashbook" data-format="print" disabled><i class="fas fa-print"></i> Print</button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="cashbook" data-format="pdf" disabled><i class="fas fa-file-pdf"></i> PDF</button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="cashbook" data-format="excel" disabled><i class="fas fa-file-excel"></i> Excel</button>
+                        </div>
+                    </div>
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="report-cashbook-from" class="filter-input" aria-label="From date">
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="report-cashbook-to" class="filter-input" aria-label="To date">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="report-cashbook-generate"><i class="fas fa-chart-bar"></i> Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="report-cashbook-result" class="report-result hidden">
+                        <div class="report-charts-row">
+                            <div class="chart-card">
+                                <div class="chart-card-header"><h3 class="chart-card-title">Income vs Expense</h3></div>
+                                <div class="chart-card-body"><canvas id="chart-report-cashbook" aria-label="Income vs expense chart"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="report-cashbook-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Category</th>
+                                                <th>Description</th>
+                                                <th>Income (₹)</th>
+                                                <th>Expense (₹)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="report-cashbook-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     REPORTS - MONTHLY REPORT
+                     ============================================ -->
+                <section id="page-report-monthly" class="page-section" data-page="report-monthly" aria-label="Monthly Report">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Monthly Report</h1>
+                            <p class="page-subtitle">Consolidated monthly summary</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="monthly" data-format="print" disabled><i class="fas fa-print"></i> Print</button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="monthly" data-format="pdf" disabled><i class="fas fa-file-pdf"></i> PDF</button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="monthly" data-format="excel" disabled><i class="fas fa-file-excel"></i> Excel</button>
+                        </div>
+                    </div>
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="month" id="report-monthly-month" class="filter-input" aria-label="Select month">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="report-monthly-generate"><i class="fas fa-chart-bar"></i> Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="report-monthly-result" class="report-result hidden">
+                        <div class="report-summary-cards">
+                            <div class="report-summary-card"><p>Opening Balance</p><h3 id="report-monthly-opening">₹0</h3></div>
+                            <div class="report-summary-card"><p>Savings Collected</p><h3 id="report-monthly-savings">₹0</h3></div>
+                            <div class="report-summary-card"><p>Loans Disbursed</p><h3 id="report-monthly-disbursed">₹0</h3></div>
+                            <div class="report-summary-card"><p>EMI Collected</p><h3 id="report-monthly-emi">₹0</h3></div>
+                            <div class="report-summary-card"><p>Expenses</p><h3 id="report-monthly-expenses">₹0</h3></div>
+                            <div class="report-summary-card"><p>Closing Balance</p><h3 id="report-monthly-closing">₹0</h3></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="report-monthly-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Particular</th>
+                                                <th>Amount (₹)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="report-monthly-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     REPORTS - YEARLY REPORT
+                     ============================================ -->
+                <section id="page-report-yearly" class="page-section" data-page="report-yearly" aria-label="Yearly Report">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Yearly Report</h1>
+                            <p class="page-subtitle">Annual performance overview</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="yearly" data-format="print" disabled><i class="fas fa-print"></i> Print</button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="yearly" data-format="excel" disabled><i class="fas fa-file-excel"></i> Excel</button>
+                        </div>
+                    </div>
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="number" id="report-yearly-year" class="filter-input" placeholder="2025" min="2000" max="2100" aria-label="Enter year">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="report-yearly-generate"><i class="fas fa-chart-bar"></i> Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="report-yearly-result" class="report-result hidden">
+                        <div class="report-charts-row">
+                            <div class="chart-card">
+                                <div class="chart-card-header"><h3 class="chart-card-title">Monthly Trend</h3></div>
+                                <div class="chart-card-body"><canvas id="chart-report-yearly" aria-label="Yearly trend chart"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="report-yearly-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Month</th>
+                                                <th>Savings (₹)</th>
+                                                <th>Loans Given (₹)</th>
+                                                <th>EMI Collected (₹)</th>
+                                                <th>Expenses (₹)</th>
+                                                <th>Net (₹)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="report-yearly-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     REPORTS - CUSTOM DATE REPORT
+                     ============================================ -->
+                <section id="page-report-custom" class="page-section" data-page="report-custom" aria-label="Custom Date Report">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Custom Date Report</h1>
+                            <p class="page-subtitle">Generate report for any date range</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="custom" data-format="print" disabled><i class="fas fa-print"></i> Print</button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="custom" data-format="pdf" disabled><i class="fas fa-file-pdf"></i> PDF</button>
+                            <button class="btn btn-secondary btn-sm report-export-btn" data-report="custom" data-format="excel" disabled><i class="fas fa-file-excel"></i> Excel</button>
+                        </div>
+                    </div>
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="report-custom-from" class="filter-input" aria-label="From date">
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="report-custom-to" class="filter-input" aria-label="To date">
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="report-custom-type" class="filter-select" aria-label="Report type">
+                                            <option value="all">All Transactions</option>
+                                            <option value="savings">Savings Only</option>
+                                            <option value="loans">Loans Only</option>
+                                            <option value="income-expense">Income/Expense Only</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="report-custom-generate"><i class="fas fa-chart-bar"></i> Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="report-custom-result" class="report-result hidden">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="report-custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Member</th>
+                                                <th>Description</th>
+                                                <th>Debit (₹)</th>
+                                                <th>Credit (₹)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="report-custom-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     BACKUP & RESTORE PAGE
+                     ============================================ -->
+                <section id="page-backup" class="page-section" data-page="backup" aria-label="Backup and Restore">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Backup & Restore</h1>
+                            <p class="page-subtitle">Secure your data with backups</p>
+                        </div>
+                    </div>
+
+                    <div class="backup-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-download text-primary"></i> Backup Data</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="backup-description">Download a complete backup of all your data as a JSON file. This includes members, savings, loans, transactions, and settings.</p>
+                                <div class="backup-info">
+                                    <div class="backup-info-item">
+                                        <i class="fas fa-database"></i>
+                                        <span>Total Records: <strong id="backup-total-records">0</strong></span>
+                                    </div>
+                                    <div class="backup-info-item">
+                                        <i class="fas fa-hard-drive"></i>
+                                        <span>Est. Size: <strong id="backup-est-size">0 KB</strong></span>
+                                    </div>
+                                    <div class="backup-info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <span>Last Backup: <strong id="backup-last-date">Never</strong></span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-full" id="backup-download-btn">
+                                    <i class="fas fa-download"></i> Download Backup (JSON)
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-upload text-warning"></i> Restore Data</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="backup-description">Restore data from a previously downloaded JSON backup file. <strong class="text-danger">Warning: This will replace all existing data.</strong></p>
+                                <div class="file-upload-zone" id="restore-file-zone">
+                                    <i class="fas fa-cloud-arrow-up"></i>
+                                    <p>Drag & drop JSON file here</p>
+                                    <span>or</span>
+                                    <label for="restore-file-input" class="btn btn-secondary">
+                                        <i class="fas fa-folder-open"></i> Browse File
+                                    </label>
+                                    <input type="file" id="restore-file-input" accept=".json" class="hidden">
+                                    <p class="file-name" id="restore-file-name">No file selected</p>
+                                </div>
+                                <button class="btn btn-danger btn-full" id="restore-btn" disabled>
+                                    <i class="fas fa-upload"></i> Restore Backup
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-trash-can text-danger"></i> Danger Zone</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="backup-description">Permanently delete all application data. This action cannot be undone. Make sure you have a backup first.</p>
+                                <button class="btn btn-danger btn-full btn-outline-danger" id="clear-all-data-btn">
+                                    <i class="fas fa-triangle-exclamation"></i> Clear All Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     AUDIT LOG PAGE
+                     ============================================ -->
+                <section id="page-audit-log" class="page-section" data-page="audit-log" aria-label="Audit Log">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Audit Log</h1>
+                            <p class="page-subtitle">Track all application activities</p>
+                        </div>
+                        <div class="page-header-right">
+                            <button class="btn btn-secondary btn-sm" id="audit-clear-btn">
+                                <i class="fas fa-trash-can"></i> Clear Log
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Audit Log Tabs -->
+                    <div class="tabs" id="audit-tabs">
+                        <button class="tab-btn active" data-tab="audit-activity">Activity Log</button>
+                        <button class="tab-btn" data-tab="audit-deleted">Deleted Records</button>
+                        <button class="tab-btn" data-tab="audit-login">Login Log</button>
+                    </div>
+
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="filters-row">
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="audit-search" class="filter-input" placeholder="Search logs..." aria-label="Search audit logs">
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="select-wrapper small">
+                                        <select id="audit-type-filter" class="filter-select" aria-label="Filter by type">
+                                            <option value="all">All Types</option>
+                                            <option value="create">Create</option>
+                                            <option value="update">Update</option>
+                                            <option value="delete">Delete</option>
+                                            <option value="login">Login</option>
+                                            <option value="logout">Logout</option>
+                                            <option value="backup">Backup</option>
+                                            <option value="restore">Restore</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <div class="input-icon-wrapper small">
+                                        <i class="fas fa-calendar"></i>
+                                        <input type="date" id="audit-date-filter" class="filter-input" aria-label="Filter by date">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="audit-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Type</th>
+                                            <th>User</th>
+                                            <th>Action</th>
+                                            <th>Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="audit-tbody">
+                                        <tr class="table-empty-row">
+                                            <td colspan="5">
+                                                <div class="table-empty-state">
+                                                    <i class="fas fa-clipboard-list"></i>
+                                                    <p>No audit logs found</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="table-pagination" id="audit-pagination">
+                                <div class="pagination-info" id="audit-pagination-info">Showing 0 of 0</div>
+                                <div class="pagination-controls" id="audit-pagination-controls"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     SETTINGS PAGE
+                     ============================================ -->
+                <section id="page-settings" class="page-section" data-page="settings" aria-label="Settings">
+                    <div class="page-header">
+                        <div class="page-header-left">
+                            <h1 class="page-title">Settings</h1>
+                            <p class="page-subtitle">Configure application preferences</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- General Settings -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-sliders"></i> General Settings</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="settings-general-form" novalidate>
+                                    <div class="form-group">
+                                        <label for="setting-group-name">Group Name</label>
+                                        <input type="text" id="setting-group-name" name="groupName" placeholder="Enter group name" class="form-input">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="setting-currency">Currency Symbol</label>
+                                            <input type="text" id="setting-currency" name="currency" placeholder="₹" class="form-input" maxlength="3">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="setting-language">Language</label>
+                                            <div class="select-wrapper">
+                                                <select id="setting-language" name="language">
+                                                    <option value="en">English</option>
+                                                    <option value="hi">Hindi (Ready)</option>
+                                                    <option value="mr">Marathi (Ready)</option>
+                                                </select>
+                                                <i class="fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Save Changes</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Interest & Fine Settings -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-percent"></i> Interest & Fine Rates</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="settings-rates-form" novalidate>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="setting-interest-rate">Default Interest Rate (% p.a.)</label>
+                                            <div class="input-icon-wrapper">
+                                                <i class="fas fa-percent"></i>
+                                                <input type="number" id="setting-interest-rate" name="interestRate" placeholder="12" min="0" max="100" step="0.01" class="form-input">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="setting-fine-rate">Default Fine Amount (₹)</label>
+                                            <div class="input-icon-wrapper">
+                                                <i class="fas fa-indian-rupee-sign"></i>
+                                                <input type="number" id="setting-fine-rate" name="fineRate" placeholder="50" min="0" step="1" class="form-input">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="setting-default-savings">Default Monthly Savings (₹)</label>
+                                        <div class="input-icon-wrapper">
+                                            <i class="fas fa-indian-rupee-sign"></i>
+                                            <input type="number" id="setting-default-savings" name="defaultSavings" placeholder="500" min="0" step="1" class="form-input">
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Save Changes</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Appearance Settings -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-palette"></i> Appearance</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="settings-option">
+                                    <div class="settings-option-info">
+                                        <h4 class="settings-option-title">Dark Mode</h4>
+                                        <p class="settings-option-desc">Switch between light and dark theme</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="setting-dark-mode" aria-label="Toggle dark mode">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="settings-option">
+                                    <div class="settings-option-info">
+                                        <h4 class="settings-option-title">Compact Mode</h4>
+                                        <p class="settings-option-desc">Reduce spacing for more content</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="setting-compact-mode" aria-label="Toggle compact mode">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Backup Settings -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-database"></i> Backup Settings</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="setting-backup-frequency">Auto Backup Frequency</label>
+                                    <div class="select-wrapper">
+                                        <select id="setting-backup-frequency" name="backupFrequency">
+                                            <option value="manual">Manual Only</option>
+                                            <option value="daily">Daily</option>
+                                            <option value="weekly">Weekly</option>
+                                            <option value="monthly">Monthly</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Change Password -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-key"></i> Change Password</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="settings-password-form" novalidate>
+                                    <div class="form-group">
+                                        <label for="setting-current-password">Current Password <span class="required">*</span></label>
+                                        <div class="input-icon-wrapper">
+                                            <i class="fas fa-lock"></i>
+                                            <input type="password" id="setting-current-password" name="currentPassword" placeholder="Enter current password" required>
+                                        </div>
+                                        <span class="form-error" id="setting-current-password-error"></span>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="setting-new-password">New Password <span class="required">*</span></label>
+                                            <div class="input-icon-wrapper">
+                                                <i class="fas fa-lock"></i>
+                                                <input type="password" id="setting-new-password" name="newPassword" placeholder="Enter new password" required>
+                                            </div>
+                                            <span class="form-error" id="setting-new-password-error"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="setting-confirm-password">Confirm New Password <span class="required">*</span></label>
+                                            <div class="input-icon-wrapper">
+                                                <i class="fas fa-lock"></i>
+                                                <input type="password" id="setting-confirm-password" name="confirmPassword" placeholder="Confirm new password" required>
+                                            </div>
+                                            <span class="form-error" id="setting-confirm-password-error"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Update Password</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MODAL CONTAINERS
+         ===================================================== -->
+
+    <!-- Generic Modal Shell -->
+    <div id="modal-overlay" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-container" id="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Modal Title</h3>
+                <button class="modal-close" id="modal-close-btn" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic content injected here -->
+            </div>
+            <div class="modal-footer" id="modal-footer">
+                <!-- Dynamic actions injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Member Form Modal Content (injected dynamically) -->
+    <template id="tmpl-member-form">
+        <form id="member-form" novalidate>
+            <input type="hidden" name="id" id="member-form-id">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="member-form-name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="member-form-name" name="name" placeholder="Enter full name" required>
+                    <span class="form-error" id="member-form-name-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="member-form-mobile">Mobile Number <span class="required">*</span></label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="member-form-mobile" name="mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+                    <span class="form-error" id="member-form-mobile-error"></span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="member-form-aadhaar">Aadhaar Number</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="member-form-aadhaar" name="aadhaar" placeholder="12-digit Aadhaar number" pattern="[0-9]{12}" maxlength="12">
+                    </div>
+                    <span class="form-error" id="member-form-aadhaar-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="member-form-pan">PAN Number</label>
+                    <input type="text" id="member-form-pan" name="pan" placeholder="ABCDE1234F" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" maxlength="10" style="text-transform:uppercase;">
+                    <span class="form-error" id="member-form-pan-error"></span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="member-form-joining">Joining Date <span class="required">*</span></label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" id="member-form-joining" name="joiningDate" required>
+                    </div>
+                    <span class="form-error" id="member-form-joining-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="member-form-status">Status</label>
+                    <div class="select-wrapper">
+                        <select id="member-form-status" name="status">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="member-form-address">Address</label>
+                <textarea id="member-form-address" name="address" rows="3" placeholder="Full address..." class="form-textarea"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Member Photo</label>
+                <div class="photo-upload-zone" id="member-photo-zone">
+                    <div class="photo-preview" id="member-photo-preview">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <label for="member-form-photo" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-camera"></i> Upload Photo
+                    </label>
+                    <input type="file" id="member-form-photo" name="photo" accept="image/*" class="hidden">
+                    <button type="button" class="btn btn-secondary btn-sm hidden" id="member-photo-remove">
+                        <i class="fas fa-trash"></i> Remove
+                    </button>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="member-form-cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="member-form-submit">
+                    <span class="btn-text"><i class="fas fa-check"></i> Save Member</span>
+                    <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                </button>
+            </div>
+        </form>
+    </template>
+
+    <!-- Group Form Modal Content -->
+    <template id="tmpl-group-form">
+        <form id="group-form" novalidate>
+            <input type="hidden" name="id" id="group-form-id">
+            <div class="form-group">
+                <label for="group-form-name">Group Name <span class="required">*</span></label>
+                <input type="text" id="group-form-name" name="name" placeholder="Enter group name" required>
+                <span class="form-error" id="group-form-name-error"></span>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="group-form-president">President Name <span class="required">*</span></label>
+                    <input type="text" id="group-form-president" name="president" placeholder="President name" required>
+                    <span class="form-error" id="group-form-president-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="group-form-secretary">Secretary Name <span class="required">*</span></label>
+                    <input type="text" id="group-form-secretary" name="secretary" placeholder="Secretary name" required>
+                    <span class="form-error" id="group-form-secretary-error"></span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="group-form-monthly-savings">Monthly Savings Amount (₹) <span class="required">*</span></label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-indian-rupee-sign"></i>
+                        <input type="number" id="group-form-monthly-savings" name="monthlySavings" placeholder="500" min="0" step="1" required>
+                    </div>
+                    <span class="form-error" id="group-form-monthly-savings-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="group-form-max-members">Max Members</label>
+                    <input type="number" id="group-form-max-members" name="maxMembers" placeholder="20" min="1" max="100">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="group-form-address">Address</label>
+                <textarea id="group-form-address" name="address" rows="3" placeholder="Group address..." class="form-textarea"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="group-form-status">Status</label>
+                <div class="select-wrapper">
+                    <select id="group-form-status" name="status">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="group-form-cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="group-form-submit">
+                    <span class="btn-text"><i class="fas fa-check"></i> Save Group</span>
+                    <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                </button>
+            </div>
+        </form>
+    </template>
+
+    <!-- Income/Expense Form Modal Content -->
+    <template id="tmpl-cashbook-form">
+        <form id="cashbook-form" novalidate>
+            <input type="hidden" name="id" id="cashbook-form-id">
+            <input type="hidden" name="type" id="cashbook-form-type">
+            <div class="form-group">
+                <label for="cashbook-form-category">Category <span class="required">*</span></label>
+                <div class="select-wrapper">
+                    <select id="cashbook-form-category" name="category" required>
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <span class="form-error" id="cashbook-form-category-error"></span>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="cashbook-form-amount">Amount (₹) <span class="required">*</span></label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-indian-rupee-sign"></i>
+                        <input type="number" id="cashbook-form-amount" name="amount" placeholder="0.00" min="1" step="0.01" required>
+                    </div>
+                    <span class="form-error" id="cashbook-form-amount-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="cashbook-form-date">Date <span class="required">*</span></label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" id="cashbook-form-date" name="date" required>
+                    </div>
+                    <span class="form-error" id="cashbook-form-date-error"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="cashbook-form-description">Description</label>
+                <textarea id="cashbook-form-description" name="description" rows="3" placeholder="Transaction details..." class="form-textarea"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cashbook-form-cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="cashbook-form-submit">
+                    <span class="btn-text"><i class="fas fa-check"></i> Save Transaction</span>
+                    <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                </button>
+            </div>
+        </form>
+    </template>
+
+    <!-- Category Form Modal Content -->
+    <template id="tmpl-category-form">
+        <form id="category-form" novalidate>
+            <input type="hidden" name="id" id="category-form-id">
+            <input type="hidden" name="type" id="category-form-type">
+            <div class="form-group">
+                <label for="category-form-name">Category Name <span class="required">*</span></label>
+                <input type="text" id="category-form-name" name="name" placeholder="Enter category name" required>
+                <span class="form-error" id="category-form-name-error"></span>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="category-form-cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="category-form-submit">
+                    <span class="btn-text"><i class="fas fa-check"></i> Save Category</span>
+                    <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                </button>
+            </div>
+        </form>
+    </template>
+
+    <!-- Loan Installment Form Modal Content -->
+    <template id="tmpl-installment-form">
+        <form id="installment-form" novalidate>
+            <input type="hidden" name="loanId" id="installment-form-loan-id">
+            <div class="installment-info-box" id="installment-info-box">
+                <!-- Filled dynamically -->
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="installment-form-amount">Amount (₹) <span class="required">*</span></label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-indian-rupee-sign"></i>
+                        <input type="number" id="installment-form-amount" name="amount" placeholder="0.00" min="1" step="0.01" required>
+                    </div>
+                    <span class="form-error" id="installment-form-amount-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="installment-form-date">Date <span class="required">*</span></label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" id="installment-form-date" name="date" required>
+                    </div>
+                    <span class="form-error" id="installment-form-date-error"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="installment-form-mode">Payment Mode</label>
+                <div class="select-wrapper">
+                    <select id="installment-form-mode" name="mode">
+                        <option value="cash">Cash</option>
+                        <option value="upi">UPI</option>
+                        <option value="bank">Bank Transfer</option>
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="installment-form-remark">Remark</label>
+                <textarea id="installment-form-remark" name="remark" rows="2" placeholder="Optional remark..." class="form-textarea"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="installment-form-cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="installment-form-submit">
+                    <span class="btn-text"><i class="fas fa-check"></i> Record Payment</span>
+                    <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                </button>
+            </div>
+        </form>
+    </template>
+
+    <!-- Keyboard Shortcuts Modal Content -->
+    <template id="tmpl-shortcuts">
+        <div class="shortcuts-grid">
+            <div class="shortcut-item">
+                <kbd>Ctrl</kbd> + <kbd>K</kbd>
+                <span>Global Search</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>Ctrl</kbd> + <kbd>N</kbd>
+                <span>New Entry</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>Ctrl</kbd> + <kbd>D</kbd>
+                <span>Toggle Dark Mode</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>Ctrl</kbd> + <kbd>S</kbd>
+                <span>Quick Save</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>Esc</kbd>
+                <span>Close Modal / Sidebar</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>?</kbd>
+                <span>Show Shortcuts</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>1</kbd> - <kbd>9</kbd>
+                <span>Navigate Pages</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>Ctrl</kbd> + <kbd>B</kbd>
+                <span>Toggle Sidebar</span>
+            </div>
+        </div>
+    </template>
+
+    <!-- Notification Panel -->
+    <div id="notification-panel" class="notification-panel hidden" aria-label="Notifications">
+        <div class="notification-panel-header">
+            <h3>Notifications</h3>
+            <button class="btn btn-secondary btn-sm" id="clear-notifications-btn">Clear All</button>
+        </div>
+        <div class="notification-panel-body" id="notification-panel-body">
+            <div class="notification-empty">
+                <i class="fas fa-bell-slash"></i>
+                <p>No new notifications</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button (Mobile) -->
+    <button class="fab" id="fab-btn" aria-label="Quick actions">
+        <i class="fas fa-plus"></i>
+    </button>
+    <div class="fab-menu hidden" id="fab-menu">
+        <button class="fab-menu-item" data-action="add-savings" data-page="savings-entry" title="Add Savings">
+            <i class="fas fa-piggy-bank"></i>
+        </button>
+        <button class="fab-menu-item" data-action="apply-loan" data-page="loan-apply" title="Apply Loan">
+            <i class="fas fa-hand-holding-dollar"></i>
+        </button>
+        <button class="fab-menu-item" data-action="add-member" data-page="members" data-trigger="add-member" title="Add Member">
+            <i class="fas fa-user-plus"></i>
+        </button>
+        <button class="fab-menu-item" data-action="add-expense" data-page="cashbook" data-trigger="add-expense" title="Add Expense">
+            <i class="fas fa-receipt"></i>
+        </button>
+    </div>
+
+    <!-- =====================================================
+         APPLICATION SCRIPTS
+         ===================================================== -->
+    <script src="js/storage.js"></script>
+    <script src="js/audit.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/groups.js"></script>
+    <script src="js/members.js"></script>
+    <script src="js/savings.js"></script>
+    <script src="js/loans.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

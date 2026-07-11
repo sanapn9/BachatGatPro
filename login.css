@@ -1,0 +1,1552 @@
+
+/* =====================================================
+   BachatGatPro - Login Screen Styles
+   login.css - Login-specific styling, animations,
+   validation states, password toggle, forgot password
+   flow, responsive login, loading states
+   ===================================================== */
+
+/* =====================================================
+   LOGIN SCREEN - ENHANCED BACKGROUND
+   ===================================================== */
+.login-screen {
+    background: var(--bg-body);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated background mesh gradient */
+.login-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 10% 40%, rgba(13, 148, 136, 0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 85% 15%, rgba(245, 158, 11, 0.05) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 50% 90%, rgba(13, 148, 136, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-theme="dark"] .login-bg-pattern {
+    background:
+        radial-gradient(ellipse 80% 60% at 10% 40%, rgba(13, 148, 136, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 85% 15%, rgba(245, 158, 11, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 50% 90%, rgba(13, 148, 136, 0.08) 0%, transparent 50%);
+}
+
+/* Floating background orbs */
+.login-bg-pattern::before,
+.login-bg-pattern::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-bg-pattern::before {
+    width: 400px;
+    height: 400px;
+    top: -120px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.06) 0%, transparent 70%);
+    animation: loginOrbFloat1 18s ease-in-out infinite;
+}
+
+.login-bg-pattern::after {
+    width: 300px;
+    height: 300px;
+    bottom: -80px;
+    left: -60px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.05) 0%, transparent 70%);
+    animation: loginOrbFloat2 22s ease-in-out infinite;
+}
+
+[data-theme="dark"] .login-bg-pattern::before {
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.1) 0%, transparent 70%);
+}
+
+[data-theme="dark"] .login-bg-pattern::after {
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, transparent 70%);
+}
+
+@keyframes loginOrbFloat1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(-30px, 40px) scale(1.05); }
+    50% { transform: translate(20px, -20px) scale(0.95); }
+    75% { transform: translate(-15px, -35px) scale(1.02); }
+}
+
+@keyframes loginOrbFloat2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -25px) scale(1.08); }
+    66% { transform: translate(-25px, 30px) scale(0.94); }
+}
+
+/* =====================================================
+   LOGIN CONTAINER - GLASS & DEPTH
+   ===================================================== */
+.login-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Subtle glow around the container */
+.login-container::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--border-radius-2xl);
+    background: linear-gradient(135deg,
+        rgba(13, 148, 136, 0.15),
+        transparent 40%,
+        transparent 60%,
+        rgba(245, 158, 11, 0.1));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    animation: loginContainerGlow 3s ease-in-out 0.8s forwards;
+}
+
+@keyframes loginContainerGlow {
+    to { opacity: 1; }
+}
+
+[data-theme="dark"] .login-container::before {
+    background: linear-gradient(135deg,
+        rgba(13, 148, 136, 0.2),
+        transparent 40%,
+        transparent 60%,
+        rgba(245, 158, 11, 0.1));
+}
+
+/* =====================================================
+   LOGIN BRAND PANEL - ENHANCED
+   ===================================================== */
+.login-brand-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated geometric pattern overlay */
+.login-brand-panel .brand-content::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    animation: brandDotShift 30s linear infinite;
+}
+
+@keyframes brandDotShift {
+    0% { background-position: 0 0, 20px 20px; }
+    100% { background-position: 40px 40px, 60px 60px; }
+}
+
+/* Brand logo pulse ring */
+.brand-logo {
+    position: relative;
+}
+
+.brand-logo::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: var(--border-radius-lg);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    animation: brandLogoRing 3s ease-in-out infinite;
+}
+
+@keyframes brandLogoRing {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.08); opacity: 0; }
+}
+
+/* Brand name entrance */
+.brand-name {
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-name::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    animation: brandShimmer 4s ease-in-out 1.2s infinite;
+}
+
+@keyframes brandShimmer {
+    0% { left: -100%; }
+    50%, 100% { left: 150%; }
+}
+
+/* Feature items stagger animation */
+.brand-feature {
+    opacity: 0;
+    animation: brandFeatureIn 0.5s ease forwards;
+}
+
+.brand-feature:nth-child(1) { animation-delay: 0.4s; }
+.brand-feature:nth-child(2) { animation-delay: 0.55s; }
+.brand-feature:nth-child(3) { animation-delay: 0.7s; }
+.brand-feature:nth-child(4) { animation-delay: 0.85s; }
+
+@keyframes brandFeatureIn {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    to {
+        opacity: 0.85;
+        transform: translateX(0);
+    }
+}
+
+/* Brand footer fade in */
+.brand-footer {
+    opacity: 0;
+    animation: brandFooterIn 0.6s ease 1.1s forwards;
+}
+
+@keyframes brandFooterIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 0.5; transform: translateY(0); }
+}
+
+/* =====================================================
+   LOGIN FORM PANEL - ENHANCED
+   ===================================================== */
+.login-form-panel {
+    position: relative;
+}
+
+/* Subtle grid pattern on form panel */
+.login-form-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--border-color-light) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-color-light) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.3;
+    pointer-events: none;
+    border-radius: 0 var(--border-radius-2xl) var(--border-radius-2xl) 0;
+}
+
+[data-theme="dark"] .login-form-panel::before {
+    opacity: 0.15;
+}
+
+.login-form-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================================================
+   AUTH FORM CONTAINERS - TRANSITION
+   ===================================================== */
+.auth-form-container {
+    display: none;
+}
+
+.auth-form-container.active {
+    display: block;
+    animation: authFormEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.auth-form-container.slide-out {
+    display: block;
+    animation: authFormExit 0.25s ease forwards;
+}
+
+@keyframes authFormEnter {
+    0% {
+        opacity: 0;
+        transform: translateX(30px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes authFormExit {
+    0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-30px) scale(0.97);
+    }
+}
+
+/* =====================================================
+   LOGIN FORM HEADER - ENHANCED
+   ===================================================== */
+.login-form-header {
+    position: relative;
+}
+
+.login-form-header h2 {
+    position: relative;
+}
+
+.login-form-header p {
+    opacity: 0;
+    animation: formSubtitleIn 0.4s ease 0.2s forwards;
+}
+
+@keyframes formSubtitleIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   LOGIN FORM GROUPS - STAGGERED ENTRANCE
+   ===================================================== */
+#login-form .form-group,
+#login-form .form-row-between,
+#login-form .btn-login,
+#login-form .login-demo-info,
+#forgot-form .form-group,
+#forgot-form .btn,
+#forgot-form .btn-back-login {
+    opacity: 0;
+    animation: formFieldIn 0.4s ease forwards;
+}
+
+#login-form .form-group:nth-child(1) { animation-delay: 0.15s; }
+#login-form .form-group:nth-child(2) { animation-delay: 0.25s; }
+#login-form .form-row-between { animation-delay: 0.35s; }
+#login-form .btn-login { animation-delay: 0.42s; }
+#login-form .login-demo-info { animation-delay: 0.5s; }
+
+#forgot-form .form-group:nth-child(1) { animation-delay: 0.15s; }
+#forgot-form .form-group:nth-child(2) { animation-delay: 0.25s; }
+#forgot-form .form-group:nth-child(3) { animation-delay: 0.35s; }
+#forgot-form .btn[type="submit"] { animation-delay: 0.42s; }
+#forgot-form .btn-back-login { animation-delay: 0.5s; }
+
+@keyframes formFieldIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   LOGIN INPUT ENHANCEMENTS
+   ===================================================== */
+
+/* Input wrapper focus glow */
+#login-form .input-icon-wrapper,
+#forgot-form .input-icon-wrapper {
+    position: relative;
+}
+
+#login-form .input-icon-wrapper::after,
+#forgot-form .input-icon-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: var(--border-radius-md);
+    background: transparent;
+    transition: all 0.3s ease;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#login-form .input-icon-wrapper:focus-within::after,
+#forgot-form .input-icon-wrapper:focus-within::after {
+    background: rgba(13, 148, 136, 0.06);
+}
+
+[data-theme="dark"] #login-form .input-icon-wrapper:focus-within::after,
+[data-theme="dark"] #forgot-form .input-icon-wrapper:focus-within::after {
+    background: rgba(13, 148, 136, 0.1);
+}
+
+/* Input icon color transitions */
+#login-form .input-icon-wrapper > i:first-child,
+#forgot-form .input-icon-wrapper > i:first-child {
+    transition: color var(--transition-base), transform var(--transition-base);
+}
+
+#login-form .input-icon-wrapper:focus-within > i:first-child,
+#forgot-form .input-icon-wrapper:focus-within > i:first-child {
+    color: var(--color-primary);
+    transform: scale(1.1);
+}
+
+/* Input focus label animation */
+#login-form .form-group,
+#forgot-form .form-group {
+    position: relative;
+}
+
+/* =====================================================
+   PASSWORD TOGGLE BUTTON
+   ===================================================== */
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--border-radius-sm);
+    color: var(--text-tertiary);
+    font-size: var(--font-size-md);
+    transition: all var(--transition-fast);
+    z-index: 2;
+    cursor: pointer;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.toggle-password:hover {
+    background: var(--bg-surface-hover);
+    color: var(--text-primary);
+}
+
+.toggle-password:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+/* Password visible state icon change */
+.toggle-password .fa-eye {
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.toggle-password .fa-eye-slash {
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.toggle-password.password-visible .fa-eye {
+    display: none;
+}
+
+.toggle-password:not(.password-visible) .fa-eye-slash {
+    display: none;
+}
+
+/* Icon flip animation on toggle */
+.toggle-password.password-visible {
+    color: var(--color-primary);
+}
+
+.toggle-password.password-visible i {
+    animation: passwordIconFlip 0.3s ease;
+}
+
+@keyframes passwordIconFlip {
+    0% { transform: rotateY(0deg); }
+    50% { transform: rotateY(90deg); }
+    100% { transform: rotateY(0deg); }
+}
+
+/* =====================================================
+   REMEMBER ME CHECKBOX
+   ===================================================== */
+.form-check {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.form-check input[type="checkbox"] {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.form-check input[type="checkbox"]:checked {
+    animation: checkBounce 0.3s ease;
+}
+
+@keyframes checkBounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.85); }
+    60% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.form-check label {
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.form-check:hover label {
+    color: var(--text-primary);
+}
+
+/* =====================================================
+   FORGOT PASSWORD LINK
+   ===================================================== */
+.link-forgot {
+    position: relative;
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    padding-bottom: 1px;
+}
+
+.link-forgot::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--color-primary);
+    transition: width var(--transition-base);
+}
+
+.link-forgot:hover {
+    color: var(--color-primary-dark);
+    text-decoration: none;
+}
+
+.link-forgot:hover::after {
+    width: 100%;
+}
+
+.link-forgot:active {
+    transform: scale(0.97);
+}
+
+[data-theme="dark"] .link-forgot:hover {
+    color: var(--color-primary-light);
+}
+
+.link-forgot:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* =====================================================
+   LOGIN BUTTON - ENHANCED
+   ===================================================== */
+.btn-login {
+    position: relative;
+    overflow: hidden;
+    margin-top: var(--space-3);
+    padding: 13px 28px;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--border-radius-lg);
+    letter-spacing: 0.2px;
+}
+
+/* Button shimmer effect */
+.btn-login::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.12),
+        transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-login:hover::before {
+    left: 100%;
+}
+
+/* Button ripple effect */
+.btn-login .btn-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(0);
+    animation: btnRipple 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes btnRipple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* =====================================================
+   LOADING BUTTON STATE
+   ===================================================== */
+.btn.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.btn.loading .btn-text {
+    display: none;
+}
+
+.btn.loading .btn-loader {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Login button loading specific */
+.btn-login.loading {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+.btn-login.loading::before {
+    display: none;
+}
+
+.btn-login.loading .btn-loader i {
+    animation: loginSpinner 0.8s linear infinite;
+}
+
+@keyframes loginSpinner {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Back to login button */
+.btn-back-login {
+    margin-top: var(--space-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.btn-back-login i {
+    transition: transform var(--transition-fast);
+}
+
+.btn-back-login:hover i {
+    transform: translateX(-3px);
+}
+
+/* =====================================================
+   FORM VALIDATION STATES - LOGIN SPECIFIC
+   ===================================================== */
+
+/* Error state for input wrapper */
+#login-form .input-icon-wrapper.has-error,
+#forgot-form .input-icon-wrapper.has-error {
+    position: relative;
+}
+
+#login-form .input-icon-wrapper.has-error > i:first-child,
+#forgot-form .input-icon-wrapper.has-error > i:first-child {
+    color: var(--color-danger) !important;
+    animation: validationShake 0.4s ease;
+}
+
+#login-form .input-icon-wrapper.has-error input,
+#forgot-form .input-icon-wrapper.has-error input {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+@keyframes validationShake {
+    0%, 100% { transform: translateX(0); }
+    15% { transform: translateX(-4px); }
+    30% { transform: translateX(4px); }
+    45% { transform: translateX(-3px); }
+    60% { transform: translateX(3px); }
+    75% { transform: translateX(-2px); }
+    90% { transform: translateX(2px); }
+}
+
+/* Success state for input wrapper */
+#login-form .input-icon-wrapper.has-success,
+#forgot-form .input-icon-wrapper.has-success {
+    position: relative;
+}
+
+#login-form .input-icon-wrapper.has-success > i:first-child,
+#forgot-form .input-icon-wrapper.has-success > i:first-child {
+    color: var(--color-success) !important;
+}
+
+#login-form .input-icon-wrapper.has-success input,
+#forgot-form .input-icon-wrapper.has-success input {
+    border-color: var(--color-success);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* Error message slide in */
+#login-form .form-error,
+#forgot-form .form-error {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
+    margin-top: 0;
+}
+
+#login-form .form-error.visible,
+#forgot-form .form-error.visible {
+    max-height: 40px;
+    opacity: 1;
+    margin-top: var(--space-1);
+}
+
+/* Error message icon */
+#login-form .form-error::before,
+#forgot-form .form-error::before {
+    content: '\f06a';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    margin-right: var(--space-1);
+    font-size: 10px;
+}
+
+/* Overall form error state */
+#login-form.form-error-state,
+#forgot-form.form-error-state {
+    animation: formErrorPulse 0.4s ease;
+}
+
+@keyframes formErrorPulse {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+/* =====================================================
+   DEMO INFO BOX - ENHANCED
+   ===================================================== */
+.login-demo-info {
+    position: relative;
+    overflow: hidden;
+    margin-top: var(--space-6);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-primary-50);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-sm);
+    color: var(--color-primary-dark);
+    text-align: center;
+    border: 1px solid var(--color-primary-100);
+}
+
+[data-theme="dark"] .login-demo-info {
+    background: rgba(13, 148, 136, 0.1);
+    border-color: rgba(13, 148, 136, 0.2);
+    color: var(--color-primary-light);
+}
+
+/* Pulsing border on demo box */
+.login-demo-info::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--border-radius-md);
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(13, 148, 136, 0.3),
+        transparent);
+    background-size: 200% 100%;
+    animation: demoBorderPulse 3s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes demoBorderPulse {
+    0%, 100% { background-position: -200% 0; }
+    50% { background-position: 200% 0; }
+}
+
+.login-demo-info p {
+    margin-bottom: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.login-demo-info strong {
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.3px;
+}
+
+/* =====================================================
+   LOGIN ERROR BANNER
+   ===================================================== */
+.login-error-banner {
+    display: none;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-danger-50);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: var(--border-radius-md);
+    margin-bottom: var(--space-5);
+    font-size: var(--font-size-sm);
+    color: var(--color-danger-dark);
+    animation: errorBannerIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+[data-theme="dark"] .login-error-banner {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+    color: var(--color-danger-light);
+}
+
+.login-error-banner.visible {
+    display: flex;
+}
+
+.login-error-banner i {
+    font-size: var(--font-size-lg);
+    flex-shrink: 0;
+}
+
+.login-error-banner span {
+    flex: 1;
+}
+
+.login-error-banner .banner-close {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius-xs);
+    color: var(--color-danger);
+    font-size: var(--font-size-xs);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.login-error-banner .banner-close:hover {
+    background: rgba(239, 68, 68, 0.15);
+}
+
+@keyframes errorBannerIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        max-height: 60px;
+        padding-top: var(--space-3);
+        padding-bottom: var(--space-3);
+        margin-bottom: var(--space-5);
+    }
+}
+
+.login-error-banner.removing {
+    animation: errorBannerOut 0.3s ease forwards;
+}
+
+@keyframes errorBannerOut {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        max-height: 60px;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+}
+
+/* =====================================================
+   SUCCESS BANNER (Password Reset)
+   ===================================================== */
+.login-success-banner {
+    display: none;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-success-50);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: var(--border-radius-md);
+    margin-bottom: var(--space-5);
+    font-size: var(--font-size-sm);
+    color: var(--color-success-dark);
+    animation: errorBannerIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+[data-theme="dark"] .login-success-banner {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.2);
+    color: var(--color-success-light);
+}
+
+.login-success-banner.visible {
+    display: flex;
+}
+
+.login-success-banner i {
+    font-size: var(--font-size-lg);
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   PASSWORD STRENGTH INDICATOR
+   ===================================================== */
+.password-strength {
+    margin-top: var(--space-2);
+    display: none;
+}
+
+.password-strength.visible {
+    display: block;
+    animation: formFieldIn 0.3s ease forwards;
+}
+
+.password-strength-bar {
+    display: flex;
+    gap: var(--space-1);
+    margin-bottom: var(--space-1);
+}
+
+.password-strength-segment {
+    flex: 1;
+    height: 3px;
+    background: var(--border-color);
+    border-radius: var(--border-radius-full);
+    transition: background var(--transition-base), transform var(--transition-fast);
+    overflow: hidden;
+}
+
+.password-strength-segment.active {
+    transform: scaleY(1.3);
+}
+
+.password-strength-segment.weak { background: var(--color-danger); }
+.password-strength-segment.fair { background: var(--color-warning); }
+.password-strength-segment.good { background: var(--color-info); }
+.password-strength-segment.strong { background: var(--color-success); }
+
+.password-strength-text {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    transition: color var(--transition-fast);
+}
+
+.password-strength-text.weak { color: var(--color-danger); }
+.password-strength-text.fair { color: var(--color-warning); }
+.password-strength-text.good { color: var(--color-info); }
+.password-strength-text.strong { color: var(--color-success); }
+
+/* =====================================================
+   FORGOT PASSWORD - SPECIFIC ENHANCEMENTS
+   ===================================================== */
+
+/* Info text between form and back button */
+.forgot-info-text {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-info-50);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: var(--border-radius-md);
+    margin-bottom: var(--space-5);
+    font-size: var(--font-size-sm);
+    color: var(--color-info-dark);
+}
+
+[data-theme="dark"] .forgot-info-text {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.15);
+    color: var(--color-info-light);
+}
+
+.forgot-info-text i {
+    flex-shrink: 0;
+    font-size: var(--font-size-md);
+}
+
+/* =====================================================
+   LOGIN SCREEN - RESPONSIVE
+   ===================================================== */
+
+/* Tablet and below: hide brand panel */
+@media (max-width: 900px) {
+    .login-brand-panel {
+        display: none;
+    }
+
+    .login-container {
+        min-height: auto;
+        border-radius: var(--border-radius-2xl);
+    }
+
+    .login-form-panel {
+        border-radius: var(--border-radius-2xl);
+    }
+
+    .login-form-panel::before {
+        border-radius: var(--border-radius-2xl);
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .login-screen {
+        padding: var(--space-3);
+        align-items: flex-start;
+        padding-top: max(var(--space-6), env(safe-area-inset-top, 20px));
+    }
+
+    .login-container {
+        min-height: auto;
+        border-radius: var(--border-radius-xl);
+    }
+
+    .login-form-panel {
+        padding: var(--space-8) var(--space-6);
+    }
+
+    .login-form-wrapper {
+        max-width: 100%;
+    }
+
+    .login-form-header h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    .login-form-header p {
+        font-size: var(--font-size-sm);
+    }
+
+    .btn-login {
+        padding: 12px 24px;
+        font-size: var(--font-size-md);
+    }
+
+    .login-demo-info {
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--font-size-xs);
+    }
+
+    /* Smaller error banner */
+    .login-error-banner,
+    .login-success-banner {
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--font-size-xs);
+        gap: var(--space-2);
+    }
+
+    .login-error-banner i,
+    .login-success-banner i {
+        font-size: var(--font-size-md);
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .login-screen {
+        padding: var(--space-2);
+    }
+
+    .login-container {
+        border-radius: var(--border-radius-lg);
+    }
+
+    .login-form-panel {
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .login-form-header {
+        margin-bottom: var(--space-5);
+    }
+
+    .login-form-header h2 {
+        font-size: var(--font-size-lg);
+    }
+
+    .btn-login {
+        padding: 11px 20px;
+        font-size: var(--font-size-base);
+        border-radius: var(--border-radius-md);
+    }
+
+    .form-row-between {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-3);
+    }
+
+    .link-forgot {
+        align-self: flex-end;
+    }
+
+    /* Compact input spacing */
+    #login-form .form-group,
+    #forgot-form .form-group {
+        margin-bottom: var(--space-4);
+    }
+
+    /* Brand panel background effect for mobile */
+    .login-bg-pattern::before {
+        width: 250px;
+        height: 250px;
+        top: -80px;
+        right: -60px;
+    }
+
+    .login-bg-pattern::after {
+        width: 200px;
+        height: 200px;
+        bottom: -60px;
+        left: -40px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    .login-form-panel {
+        padding: var(--space-5) var(--space-3);
+    }
+
+    .login-form-header h2 {
+        font-size: var(--font-size-md);
+    }
+
+    .input-icon-wrapper input {
+        padding: 9px 12px 9px 38px;
+        font-size: var(--font-size-base);
+    }
+
+    .input-icon-wrapper > i:first-child {
+        left: 12px;
+        font-size: var(--font-size-sm);
+    }
+
+    .toggle-password {
+        width: 30px;
+        height: 30px;
+        font-size: var(--font-size-sm);
+        right: 6px;
+    }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .login-screen {
+        align-items: center;
+        padding: var(--space-2);
+    }
+
+    .login-container {
+        min-height: auto;
+        max-height: 95vh;
+        overflow-y: auto;
+    }
+
+    .login-form-panel {
+        padding: var(--space-5) var(--space-6);
+    }
+
+    .login-form-header {
+        margin-bottom: var(--space-3);
+    }
+
+    #login-form .form-group,
+    #forgot-form .form-group {
+        margin-bottom: var(--space-3);
+    }
+
+    .login-demo-info {
+        margin-top: var(--space-3);
+    }
+}
+
+/* =====================================================
+   HIGH DPI / RETINA ADJUSTMENTS
+   ===================================================== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .login-container::before {
+        inset: -0.5px;
+    }
+
+    .brand-logo::after {
+        inset: -4px;
+        border-width: 1px;
+    }
+
+    .password-strength-segment {
+        height: 4px;
+        border-radius: 2px;
+    }
+}
+
+/* =====================================================
+   LOGIN SCREEN - DARK MODE SPECIFIC
+   ===================================================== */
+[data-theme="dark"] .login-container {
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .login-form-panel::before {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    opacity: 0.5;
+}
+
+/* Dark mode input adjustments */
+[data-theme="dark"] #login-form .input-icon-wrapper:focus-within::after,
+[data-theme="dark"] #forgot-form .input-icon-wrapper:focus-within::after {
+    background: rgba(20, 184, 166, 0.08);
+}
+
+[data-theme="dark"] .login-error-banner {
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.1);
+}
+
+[data-theme="dark"] .login-success-banner {
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+}
+
+/* =====================================================
+   REDUCED MOTION - LOGIN
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .login-bg-pattern::before,
+    .login-bg-pattern::after {
+        animation: none;
+    }
+
+    .brand-logo::after {
+        animation: none;
+        opacity: 0;
+    }
+
+    .brand-name::after {
+        animation: none;
+        display: none;
+    }
+
+    .brand-feature {
+        animation: none;
+        opacity: 0.85;
+    }
+
+    .brand-footer {
+        animation: none;
+        opacity: 0.5;
+    }
+
+    .auth-form-container.active {
+        animation: none;
+    }
+
+    .auth-form-container.slide-out {
+        animation: none;
+    }
+
+    #login-form .form-group,
+    #login-form .form-row-between,
+    #login-form .btn-login,
+    #login-form .login-demo-info,
+    #forgot-form .form-group,
+    #forgot-form .btn,
+    #forgot-form .btn-back-login {
+        animation: none;
+        opacity: 1;
+    }
+
+    .login-form-header p {
+        animation: none;
+        opacity: 1;
+    }
+
+    .login-container::before {
+        animation: none;
+        opacity: 1;
+    }
+
+    .login-demo-info::before {
+        animation: none;
+    }
+
+    .btn-login::before {
+        display: none;
+    }
+
+    .form-check input[type="checkbox"]:checked {
+        animation: none;
+    }
+
+    .link-forgot::after {
+        transition: none;
+    }
+
+    .password-strength-segment {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   LOGIN SCREEN - PRINT HIDDEN
+   ===================================================== */
+@media print {
+    .login-screen {
+        display: none !important;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITY - LOGIN FOCUS MANAGEMENT
+   ===================================================== */
+
+/* High contrast focus for inputs */
+#login-form .input-icon-wrapper input:focus-visible,
+#forgot-form .input-icon-wrapper input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+/* Focus visible for checkbox */
+.form-check input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* Focus visible for remember me label */
+.form-check:focus-within label {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-primary);
+}
+
+/* Skip to content link (screen readers) */
+.login-screen .skip-link {
+    position: absolute;
+    top: -100px;
+    left: var(--space-4);
+    background: var(--color-primary);
+    color: var(--text-on-primary);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    z-index: 10;
+    transition: top 0.2s ease;
+}
+
+.login-screen .skip-link:focus {
+    top: var(--space-4);
+}
+
+/* =====================================================
+   LOGIN SCREEN - LOADING OVERLAY
+   ===================================================== */
+.login-loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--space-4);
+    z-index: 5;
+    border-radius: inherit;
+}
+
+[data-theme="dark"] .login-loading-overlay {
+    background: rgba(30, 41, 59, 0.85);
+}
+
+.login-loading-overlay.active {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+}
+
+.login-loading-overlay .loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: loginSpinner 0.7s linear infinite;
+}
+
+.login-loading-overlay .loading-text {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+/* =====================================================
+   KEYBOARD NAVIGATION - LOGIN
+   ===================================================== */
+
+/* Tab order highlight for form elements */
+#login-form .form-group:focus-within,
+#forgot-form .form-group:focus-within {
+    position: relative;
+}
+
+/* Enter key press feedback */
+.btn-login:active:not(.loading),
+#forgot-btn:active:not(.loading) {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+}
+
+/* =====================================================
+   LOGIN SCREEN - SESSION EXPIRY OVERLAY
+   ===================================================== */
+.session-expiry-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-loader) - 1);
+    background: var(--bg-overlay-dark);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+}
+
+.session-expiry-overlay.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.session-expiry-box {
+    background: var(--bg-surface);
+    border-radius: var(--border-radius-xl);
+    padding: var(--space-8);
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-2xl);
+    animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.session-expiry-box .expiry-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius-full);
+    background: var(--color-warning-50);
+    color: var(--color-warning);
+    font-size: var(--font-size-3xl);
+}
+
+[data-theme="dark"] .session-expiry-box .expiry-icon {
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.session-expiry-box h3 {
+    margin-bottom: var(--space-2);
+}
+
+.session-expiry-box p {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-6);
+}
+
+/* =====================================================
+   AUTO-LOGIN LOADING STATE
+   ===================================================== */
+.auto-login-state {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-5);
+    background: var(--bg-body);
+    z-index: 2;
+    border-radius: inherit;
+}
+
+.auto-login-state.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.auto-login-state .auto-login-logo {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius-xl);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: var(--text-on-primary);
+    font-size: var(--font-size-4xl);
+    animation: loaderLogoPulse 2s ease-in-out infinite;
+}
+
+.auto-login-state .auto-login-text {
+    font-size: var(--font-size-md);
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.auto-login-state .auto-login-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: loginSpinner 0.7s linear infinite;
+}
